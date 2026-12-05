@@ -1,5 +1,3 @@
-// Shared validation helpers for Login and Register forms
-
 export function validateEmail(email) {
   const value = email.trim();
   if (!value) {

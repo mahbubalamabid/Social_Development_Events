@@ -67,7 +67,6 @@ export default function RegisterForm() {
     if (field === "photoURL") setPhotoURL(value);
     if (field === "password") setPassword(value);
 
-    // Clear existing error once resolved while typing
     if (touched[field] && errors[field]) {
       setErrors((prev) => ({ ...prev, [field]: validateField(field, value) }));
     }
@@ -150,7 +149,6 @@ export default function RegisterForm() {
           aria-labelledby="register-heading"
           className="mt-6 space-y-5"
         >
-          {/* Name */}
           <div>
             <label
               htmlFor="register-name"
@@ -183,7 +181,6 @@ export default function RegisterForm() {
             )}
           </div>
 
-          {/* Email */}
           <div>
             <label
               htmlFor="register-email"
@@ -217,7 +214,6 @@ export default function RegisterForm() {
             )}
           </div>
 
-          {/* photoURL */}
           <div>
             <label
               htmlFor="register-photo"
@@ -253,7 +249,6 @@ export default function RegisterForm() {
             )}
           </div>
 
-          {/* Password */}
           <div>
             <label
               htmlFor="register-password"

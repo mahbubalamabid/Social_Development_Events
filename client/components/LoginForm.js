@@ -45,7 +45,6 @@ export default function LoginForm() {
     if (field === "email") setEmail(value);
     if (field === "password") setPassword(value);
 
-    // Clear existing error once resolved while typing
     if (touched[field] && errors[field]) {
       setErrors((prev) => ({ ...prev, [field]: validateField(field, value) }));
     }
@@ -122,7 +121,6 @@ export default function LoginForm() {
           aria-labelledby="login-heading"
           className="mt-6 space-y-5"
         >
-          {/* Email */}
           <div>
             <label
               htmlFor="login-email"
@@ -159,7 +157,6 @@ export default function LoginForm() {
             )}
           </div>
 
-          {/* Password */}
           <div>
             <label
               htmlFor="login-password"
@@ -228,7 +225,6 @@ export default function LoginForm() {
 
         <div className="divider text-xs text-base-content/60">OR</div>
 
-        {/* Google Login */}
         <button
           type="button"
           onClick={handleGoogleLogin}

@@ -6,7 +6,6 @@ if (!uri) {
   throw new Error("Please define MONGODB_URI in your .env.local file");
 }
 
-// Reuse a single MongoClient instance across hot reloads in development
 const globalForMongo = globalThis;
 
 if (!globalForMongo._mongoClient || globalForMongo._mongoClientUri !== uri) {

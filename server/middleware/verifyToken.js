@@ -6,7 +6,6 @@ const issuer = process.env.BETTER_AUTH_ISSUER || 'http://localhost:3000';
 
 const JWKS = createRemoteJWKSet(new URL(jwksUrl));
 
-// Verify BetterAuth JWT bearer token for protected Express routes
 async function verifyToken(req, res, next) {
   try {
     const authHeader = req.headers.authorization;

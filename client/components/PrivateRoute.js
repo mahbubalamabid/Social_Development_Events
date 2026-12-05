@@ -9,7 +9,6 @@ export default function PrivateRoute({ children }) {
   const router = useRouter();
   const pathname = usePathname();
 
-  // Wait until session check finishes so reloading a private route keeps logged-in users here
   useEffect(() => {
     if (!isPending && !session?.user) {
       router.replace(`/login?redirect=${encodeURIComponent(pathname)}`);

@@ -5,7 +5,6 @@ export default function Footer() {
   return (
     <footer className="border-t border-base-300 bg-base-200 text-base-content">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
-        {/* Brand & Mission */}
         <div className="space-y-3">
           <Link
             href="/"
@@ -22,7 +21,6 @@ export default function Footer() {
           </p>
         </div>
 
-        {/* Navigation Links */}
         <div>
           <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-base-content/80">
             Quick Links
@@ -68,7 +66,6 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Contact & Social */}
         <div className="space-y-3">
           <h2 className="text-sm font-semibold uppercase tracking-wider text-base-content/80">
             Contact &amp; Community
@@ -88,7 +85,6 @@ export default function Footer() {
             </li>
           </ul>
 
-          {/* Social Links (using new X logo instead of old Twitter bird) */}
           <div className="flex items-center gap-3 pt-2">
             <a
               href="https://x.com"

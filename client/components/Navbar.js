@@ -29,7 +29,6 @@ export default function Navbar() {
 
   const showAvatarImage = Boolean(user?.image) && failedImageSrc !== user.image;
 
-  // Close profile dropdown when clicking outside or pressing Escape
   useEffect(() => {
     function handleOutsideClick(event) {
       if (profileRef.current && !profileRef.current.contains(event.target)) {
@@ -79,7 +78,6 @@ export default function Navbar() {
       </a>
 
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        {/* App Logo & Name */}
         <Link
           href="/"
           className="flex items-center gap-2.5 text-xl font-bold tracking-tight text-base-content"
@@ -90,9 +88,7 @@ export default function Navbar() {
           <span>SocialServe</span>
         </Link>
 
-        {/* Primary Navigation */}
         <nav aria-label="Primary" className="flex items-center gap-3">
-          {/* Desktop Navigation Links */}
           <ul className="hidden items-center gap-4 md:flex">
             <li>
               <Link
@@ -108,7 +104,6 @@ export default function Navbar() {
               </Link>
             </li>
 
-            {/* Conditional Login / Logged-in Profile & Logout */}
             {isPending ? (
               <li>
                 <div
@@ -151,7 +146,6 @@ export default function Navbar() {
                       )}
                     </button>
 
-                    {/* Display user name on hover or keyboard focus */}
                     <span
                       role="tooltip"
                       className="pointer-events-none absolute top-full left-1/2 z-50 mt-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-neutral px-2.5 py-1 text-xs font-medium text-neutral-content opacity-0 shadow-md transition-opacity group-hover:opacity-100 group-focus-within:opacity-100"
@@ -160,7 +154,6 @@ export default function Navbar() {
                     </span>
                   </div>
 
-                  {/* Dropdown immediately after trigger button */}
                   {profileMenuOpen && (
                     <ul
                       id="profile-dropdown-menu"
@@ -217,7 +210,6 @@ export default function Navbar() {
             )}
           </ul>
 
-          {/* Mobile Menu Button */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -235,7 +227,6 @@ export default function Navbar() {
         </nav>
       </div>
 
-      {/* Mobile Dropdown Navigation */}
       {mobileMenuOpen && (
         <div
           id="mobile-nav-menu"
