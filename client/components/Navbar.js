@@ -2,17 +2,32 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { HandHeart, Menu, X, LogIn, LogOut, CalendarPlus, ClipboardList, CheckSquare } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import toast from "react-hot-toast";
+import {
+  HandHeart,
+  Menu,
+  X,
+  LogIn,
+  LogOut,
+  CalendarPlus,
+  ClipboardList,
+  CheckSquare,
+} from "lucide-react";
+import { signOut, useSession } from "../lib/auth-client";
 
 export default function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const { data: session, isPending } = useSession();
+  const user = session?.user;
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const [failedImageSrc, setFailedImageSrc] = useState(null);
   const profileRef = useRef(null);
 
-  // Placeholder for Part 2 (Authentication System with BetterAuth)
-  const user = null;
+  const showAvatarImage = Boolean(user?.image) && failedImageSrc !== user.image;
 
   // Close profile dropdown when clicking outside or pressing Escape
   useEffect(() => {
@@ -37,11 +52,22 @@ export default function Navbar() {
     };
   }, []);
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     setProfileMenuOpen(false);
     setMobileMenuOpen(false);
-    // Logout logic will be connected in Part 2 (Authentication System)
+
+    const { error } = await signOut();
+    if (error) {
+      toast.error(error.message || "Could not log out. Please try again.");
+      return;
+    }
+
+    toast.success("Logged out successfully");
+    router.push("/");
+    router.refresh();
   };
+
+  const userInitial = user?.name?.trim()?.charAt(0)?.toUpperCase() || "U";
 
   return (
     <header className="sticky top-0 z-40 border-b border-base-300 bg-base-100/95 backdrop-blur">
@@ -53,7 +79,7 @@ export default function Navbar() {
       </a>
 
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        {/* App Logo & Name (kept consistent in style and size) */}
+        {/* App Logo & Name */}
         <Link
           href="/"
           className="flex items-center gap-2.5 text-xl font-bold tracking-tight text-base-content"
@@ -83,7 +109,14 @@ export default function Navbar() {
             </li>
 
             {/* Conditional Login / Logged-in Profile & Logout */}
-            {!user ? (
+            {isPending ? (
+              <li>
+                <div
+                  className="h-8 w-20 animate-pulse rounded-lg bg-base-300"
+                  aria-label="Checking login status"
+                />
+              </li>
+            ) : !user ? (
               <li>
                 <Link
                   href="/login"
@@ -104,13 +137,18 @@ export default function Navbar() {
                       aria-expanded={profileMenuOpen}
                       aria-controls="profile-dropdown-menu"
                       aria-label={`Open account menu for ${user.name}`}
-                      className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border-2 border-emerald-600 bg-base-200"
+                      className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border-2 border-emerald-600 bg-emerald-100 text-sm font-bold text-emerald-800"
                     >
-                      <img
-                        src={user.photoURL || "/default-avatar.png"}
-                        alt={user.name}
-                        className="h-full w-full object-cover"
-                      />
+                      {showAvatarImage ? (
+                        <img
+                          src={user.image}
+                          alt={user.name}
+                          onError={() => setFailedImageSrc(user.image)}
+                          className="h-full w-full object-cover"
+                        />
+                      ) : (
+                        <span>{userInitial}</span>
+                      )}
                     </button>
 
                     {/* Display user name on hover or keyboard focus */}
@@ -219,7 +257,11 @@ export default function Navbar() {
               </Link>
             </li>
 
-            {!user ? (
+            {isPending ? (
+              <li>
+                <div className="h-9 w-full animate-pulse rounded-lg bg-base-300" />
+              </li>
+            ) : !user ? (
               <li>
                 <Link
                   href="/login"
@@ -233,11 +275,18 @@ export default function Navbar() {
             ) : (
               <>
                 <li className="flex items-center gap-3 rounded-lg bg-base-200/70 px-3 py-2">
-                  <img
-                    src={user.photoURL || "/default-avatar.png"}
-                    alt={user.name}
-                    className="h-8 w-8 rounded-full border border-emerald-600 object-cover"
-                  />
+                  <div className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border border-emerald-600 bg-emerald-100 text-xs font-bold text-emerald-800">
+                    {showAvatarImage ? (
+                      <img
+                        src={user.image}
+                        alt={user.name}
+                        onError={() => setFailedImageSrc(user.image)}
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <span>{userInitial}</span>
+                    )}
+                  </div>
                   <span className="text-sm font-medium">{user.name}</span>
                 </li>
                 <li>
